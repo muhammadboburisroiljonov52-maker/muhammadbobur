@@ -1,0 +1,53 @@
+--- server.ts
++++ server.ts
+@@ -893,6 +893,42 @@
+ 
+   app.post('/api/telemetry/sync', (req: Request, res: Response) => {
+     const { deviceId, appUsage, battery, isOnline } = req.body;
+     res.json({
+       synced: true,
+       timestamp: Date.now(),
+       deviceId: deviceId || 'DEV_UZB_001',
+       serverRuleVersion: '15.0.4',
+     });
+   });
++
++  // ==========================================
++  // 12. ADMIN API (Dashboards & Management)
++  // ==========================================
++
++  app.get('/api/admin/stats', (req: Request, res: Response) => {
++    res.json({
++      success: true,
++      data: {
++        totalFamilies: 14820,
++        totalSavedHours: 184200,
++        totalLessons: 392400,
++        totalAiSessions: 88900
++      }
++    });
++  });
++
++  app.get('/api/admin/users', (req: Request, res: Response) => {
++    res.json({
++      success: true,
++      data: [
++        { id: '1', name: 'Anvar Tursunov', role: 'PARENT', email: 'anvar.ota@gmail.com', status: 'ACTIVE', joinedAt: '2025-10-12' },
++        { id: '2', name: 'Azizbek (O\'g\'il)', role: 'CHILD', email: 'azizbek_gamer@gmail.com', status: 'WARNING', joinedAt: '2025-10-12' },
++        { id: '3', name: 'Nodira Valiyeva', role: 'PARENT', email: 'nodira.ona@mail.ru', status: 'ACTIVE', joinedAt: '2025-11-05' },
++        { id: '4', name: 'Otabek (O\'g\'il)', role: 'CHILD', email: 'ota123@gmail.com', status: 'BANNED', joinedAt: '2025-11-05' },
++        { id: '5', name: 'Bobur Administrator', role: 'ADMIN', email: 'admin@yoshavlod.uz', status: 'ACTIVE', joinedAt: '2025-01-01' }
++      ]
++    });
++  });
++
++  app.put('/api/admin/users/:userId/status', (req: Request, res: Response) => {
++    const { status } = req.body;
++    // Mock update logic
++    res.json({
++      success: true,
++      data: { id: req.params.userId, status }
++    });
++  });
+ 
+   // Startap Lab AI Generator

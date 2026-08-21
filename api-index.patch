@@ -1,0 +1,26 @@
+--- src/services/api/index.ts
++++ src/services/api/index.ts
+@@ -19,6 +19,7 @@
+ export * from './auditApi';
+ export * from './appsApi';
+ export * from './wellbeingApi';
++export * from './adminApi';
+ 
+ import { authApi } from './authApi';
+ import { familiesApi } from './familiesApi';
+@@ -35,6 +36,7 @@
+ import { auditApi } from './auditApi';
+ import { appsApi } from './appsApi';
+ import { wellbeingApi } from './wellbeingApi';
++import { adminApi } from './adminApi';
+ 
+ export const api = {
+   auth: authApi,
+@@ -52,6 +54,7 @@
+   audit: auditApi,
+   apps: appsApi,
+   wellbeing: wellbeingApi,
++  admin: adminApi,
+ };
+ 
+ export default api;

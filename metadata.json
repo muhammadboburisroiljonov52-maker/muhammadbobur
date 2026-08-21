@@ -1,0 +1,6 @@
+{
+  "name": "YOSH AVLOD v20.0",
+  "description": "AI Family Life OS & Command Center — Raqamli salomatlik, ota-ona nazorati va bolalar rivojlanishi ekotizimi.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
